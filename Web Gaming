@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Anixo Website</title>
+
+<style>
+
+body{
+  background:#111;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+  margin:0;
+  padding:20px;
+}
+
+h1{
+  color:cyan;
+  text-shadow:0 0 10px cyan;
+}
+
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(45deg,blue,cyan);
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+/* Welcome */
+.welcome-text{
+  margin-top:25px;
+  font-size:20px;
+  color:cyan;
+}
+
+/* Main */
+.more-box{
+  display:none;
+  margin-top:25px;
+  background:#1b1b1b;
+  padding:20px;
+  border-radius:15px;
+  border:2px solid cyan;
+  max-width:500px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* UID + TopUp */
+.uid-box, .topup-box{
+  margin-top:20px;
+  padding:15px;
+  border-radius:12px;
+  background:#222;
+  border:1px solid cyan;
+}
+
+/* FLOAT BOT */
+.chat-box{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:260px;
+  background:#1b1b1b;
+  border:2px solid cyan;
+  border-radius:15px;
+  overflow:hidden;
+  z-index:999;
+}
+
+.chat-header{
+  background:cyan;
+  color:black;
+  padding:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.chat-body{
+  display:none;
+  padding:10px;
+}
+
+.chat-area{
+  height:150px;
+  overflow-y:auto;
+  background:#111;
+  padding:8px;
+  font-size:13px;
+  text-align:left;
+  margin-bottom:10px;
+}
+
+input{
+  width:100%;
+  padding:8px;
+  border-radius:8px;
+  border:none;
+}
+
+.small-btn{
+  width:100%;
+  padding:8px;
+  background:cyan;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Anixo Gaming</h1>
+
+<button onclick="toggleContent()">View More</button>
+
+<div class="welcome-text" id="welcomeText">
+  <p>
+    Welcome to Anixo Gaming 🎮 <br>
+    Visit my website <br>
+    This site is made for fun <br>
+    Hey, I'm "Anixo" <br>
+    Go play and enjoy 🔥
+  </p>
+</div>
+
+<div class="more-box" id="moreBox">
+
+  <h2>🎮 Mobile Legends</h2>
+
+  <p style="color:#ddd; line-height:1.6;">
+    Mobile Legends is an amazing multiplayer online battle arena (MOBA) game loved by millions of players worldwide.
+    Click the button below to install the game and start your battle journey.
+  </p>
+
+  <a href="https://play.google.com/store/apps/details?id=com.mobile.legends" target="_blank">
+    <button>Install Mobile Legends</button>
+  </a>
+
+  <div class="uid-box">
+    <h3>🎮 My UID</h3>
+    <p>2029969088 (19523)</p>
+    <p>Feel free to add me in-game and let's play together 🤝🔥</p>
+  </div>
+
+  <div class="topup-box">
+    <h3>💎 Top Up Diamonds</h3>
+
+    <p style="color:#ddd; line-height:1.6;">
+      You can buy diamonds at low price from official top-up platforms 💎
+    </p>
+
+    <a href="https://www.codashop.com" target="_blank">
+      <button>Buy Diamonds 💎</button>
+    </a>
+  </div>
+
+</div>
+
+<!-- 🤖 BOT -->
+<div class="chat-box">
+
+  <div class="chat-header" onclick="toggleChat()">
+    🤖 Help Bot
+  </div>
+
+  <div class="chat-body" id="chatBody">
+
+    <div id="chatArea" class="chat-area"></div>
+
+    <input type="text" id="userInput" placeholder="Ask gaming question...">
+    <button class="small-btn" onclick="sendMessage()">Send</button>
+
+  </div>
+</div>
+
+<script>
+
+/* OPEN CLOSE BOT */
+function toggleChat(){
+  let body = document.getElementById("chatBody");
+  body.style.display = (body.style.display === "block") ? "none" : "block";
+}
+
+/* PAGE TOGGLE */
+function toggleContent(){
+  let w = document.getElementById("welcomeText");
+  let m = document.getElementById("moreBox");
+
+  if(m.style.display === "block"){
+    m.style.display = "none";
+    w.style.display = "block";
+  } else {
+    m.style.display = "block";
+    w.style.display = "none";
+  }
+}
+
+/* 🤖 FIXED BOT */
+function sendMessage(){
+
+  let input = document.getElementById("userInput");
+  let chat = document.getElementById("chatArea");
+
+  let msg = input.value.toLowerCase().trim();
+  if(msg === "") return;
+
+  chat.innerHTML += "<p><b>You:</b> " + msg + "</p>";
+
+  let reply = "";
+
+  if(msg.includes("hi") || msg.includes("hello")){
+    reply = "Hi 👋 Hello! How can I help you?";
+  }
+  else if(msg.includes("help") || msg.includes("what can i do")){
+    reply = "This is a gaming website 🎮 You can install Mobile Legends, check UID and buy diamonds.";
+  }
+  else if(msg.includes("install") || msg.includes("download")){
+    reply = "Click the install button above 🎮";
+  }
+  else if(msg.includes("uid")){
+    reply = "Your UID is shown in game section 👍";
+  }
+  else if(msg.includes("top up") || msg.includes("diamond")){
+    reply = "You can buy diamonds from Codashop 💎";
+  }
+  else if(msg.includes("mlbb") || msg.includes("mobile legends")){
+    reply = "Mobile Legends is a 5v5 MOBA game ⚔️";
+  }
+  else{
+    reply = "Sorry 😅 I only help with gaming.";
+  }
+
+  chat.innerHTML += "<p><b>Bot:</b> " + reply + "</p>";
+
+  input.value = "";
+}
+
+</script>
+
+</body>
+</html>
